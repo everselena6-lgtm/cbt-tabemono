@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT JFT-Basic · Tema Tabemono · Gerbang Kode · AkiraBenkyou</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1f2937}
+body.dark{background:#111827;color:#f3f4f6}.wrap{max-width:980px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;font-size:22px}.brand b{color:#dc2626}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:800;cursor:pointer;background:#dc2626;color:#fff;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #dc262655}
+.btn.ghost{background:#fff;color:#111827;border:2px solid #e5e7eb}body.dark .btn.ghost{background:#1f2937;color:#fff;border-color:#374151}
+.card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 18px 45px #00000014;margin-top:18px}body.dark .card{background:#1f2937}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}.hero img{width:100%;max-height:340px;object-fit:contain;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0}.pill{display:inline-block;background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.stat{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px 16px}body.dark .stat{background:#111827;border-color:#374151}.stat b{display:block;font-size:20px}
+input.code{width:100%;font-size:24px;letter-spacing:3px;text-align:center;text-transform:uppercase;padding:16px;border:3px solid #e5e7eb;border-radius:16px;font-weight:900;background:#fff;color:#111827}
+input.code:focus{outline:0;border-color:#dc2626}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.err{color:#dc2626;font-weight:700;min-height:24px}.ok{color:#16a34a;font-weight:800}.demo{cursor:pointer;background:#dcfce7;color:#166534;border:0;padding:9px 14px;border-radius:99px;font-weight:900}
+.hidden{display:none!important}.qimg{display:block;margin:auto;max-width:100%;max-height:420px;object-fit:contain;border-radius:18px}.passage{background:#fff7ed;border-left:5px solid #f59e0b;padding:16px;border-radius:12px;white-space:pre-line;line-height:1.8}body.dark .passage{background:#111827}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:16px;border-radius:16px;border:2px solid #e5e7eb;background:#fff;color:#111827;font-size:18px;cursor:pointer;transition:.15s}
+body.dark .opt{background:#111827;color:#fff;border-color:#374151}.opt:hover{border-color:#dc2626;transform:translateX(4px)}.opt.sel{background:#dc2626;color:#fff;border-color:#dc2626}
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#dc2626,#f59e0b);transition:.3s}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:14px 0}.navgrid button{padding:10px 0;border-radius:10px;border:2px solid #e5e7eb;background:#fff;font-weight:800;cursor:pointer}body.dark .navgrid button{background:#111827;color:#fff;border-color:#374151}
+.navgrid button.done{background:#16a34a;color:#fff;border-color:#16a34a}.navgrid button.cur{outline:3px solid #dc2626}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}.timer{font-size:22px;font-weight:900;background:#111827;color:#fff;padding:8px 16px;border-radius:99px}
+.score{font-size:76px;font-weight:1000;line-height:1}.wrong{border-left:6px solid #dc2626}.muted{opacity:.75}.secbar{margin:10px 0}
+audio{width:100%;margin:12px 0}dialog{border:0;border-radius:22px;padding:26px;max-width:420px;width:92%}dialog::backdrop{background:#0009}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.navgrid{grid-template-columns:repeat(5,1fr)}.card{padding:18px}}
+
+.report{border-top:8px solid #dc2626}.reporthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #e5e7eb;padding-bottom:14px}body.dark .reporthead{border-color:#374151}
+.reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.bigbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:18px;padding:18px;text-align:center}body.dark .bigbox{background:#111827;border-color:#374151}
+.bigbox small{letter-spacing:2px;font-weight:900;opacity:.65}.level{font-size:52px;font-weight:1000;color:#dc2626;line-height:1.1}
+.scale{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#d1d5db 0 56%,#fbbf24 56% 69%,#fb923c 69% 79%,#16a34a 79% 100%);margin:28px 4px 8px}
+.scale i{position:absolute;top:-7px;width:6px;height:30px;background:#111827;border-radius:99px;transform:translateX(-50%);box-shadow:0 0 0 3px #fff}body.dark .scale i{background:#fff;box-shadow:0 0 0 3px #111827}
+.scalelabels{position:relative;height:38px;font-size:12px;font-weight:800}.scalelabels span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.jftsec{margin:16px 0}.jftsec .pct{font-size:24px;font-weight:1000}.jftsec .bar{height:16px}
+@media(max-width:700px){.reportgrid{grid-template-columns:1fr}.level{font-size:44px}.scalelabels{font-size:11px}.scalelabels span:nth-child(3){transform:translateX(-95%)}.scalelabels span:nth-child(4){transform:translateX(-5%)}.jftsec .row{flex-wrap:nowrap;align-items:flex-start}}
+
+.aplayer{--p:0%;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#fff7ed,#fee2e2);border:2px solid #fed7aa;border-radius:20px;padding:16px;margin:14px 0}
+body.dark .aplayer{background:linear-gradient(135deg,#111827,#1f2937);border-color:#374151}
+.abtn{position:relative;flex:0 0 auto;width:72px;height:72px;border:0;border-radius:50%;cursor:pointer;color:#fff;font-size:25px;background:conic-gradient(#f59e0b var(--p),#e5e7eb 0);display:grid;place-items:center;transition:transform .15s}
+body.dark .abtn{background:conic-gradient(#f59e0b var(--p),#374151 0)}
+.abtn::before{content:'';position:absolute;inset:5px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#f97316);box-shadow:0 10px 24px #dc262655}
+.abtn span{position:relative;z-index:1;line-height:1}
+.abtn:hover{transform:scale(1.06)}.abtn:active{transform:scale(.96)}
+.aplayer.playing .abtn{animation:apulse 1.2s ease-in-out infinite}
+@keyframes apulse{50%{box-shadow:0 0 0 13px #dc262622}}
+.awave{flex:1;display:flex;align-items:center;gap:3px;height:64px;min-width:0}
+.awave i{flex:1;height:var(--h);min-height:8px;border-radius:99px;background:#d1d5db;transform-origin:center;transition:background .2s}
+body.dark .awave i{background:#374151}
+.awave i.on{background:linear-gradient(180deg,#f59e0b,#dc2626)}
+.aplayer.playing .awave i{animation:awave .85s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes awave{from{transform:scaleY(.5)}to{transform:scaleY(1.18)}}
+.ameta{flex:0 0 auto;min-width:92px;text-align:right}
+.astatus{font-weight:900;font-size:14px}.atime{opacity:.75;font-variant-numeric:tabular-nums;font-weight:700;margin-top:3px}
+@media(max-width:700px){.aplayer{gap:12px;padding:12px}.abtn{width:60px;height:60px;font-size:21px}.awave{gap:2px;height:54px}.ameta{min-width:74px}.astatus{font-size:12px}.atime{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.aplayer.playing .awave i,.aplayer.playing .abtn{animation:none}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand">Akira<b>Benkyou</b></div><button class="btn ghost" onclick="document.body.classList.toggle('dark')">🌙 Mode Gelap</button></div>
+
+<section id="gate" class="card"><div class="hero"><div>
+<span class="pill">🔐 GERBANG KODE · SEKALI PAKAI</span><h1>CBT JFT-Basic<br>Tema Tabemono 食べ物</h1>
+<p>Tema makanan: restoran, kafe, belanja bahan, dan piknik. Masukkan kode sekali pakai dari web utama untuk membuka ujian. Tanpa kode, soal tidak bisa dibuka.</p>
+<div class="stats"><div class="stat"><b>50</b>soal</div><div class="stat"><b>60</b>menit</div><div class="stat"><b>250</b>skor maks</div><div class="stat"><b>≥200</b>lulus</div></div>
+<label style="font-weight:800;display:block;margin-bottom:6px">Nama Peserta</label><input id="pname" class="code" style="font-size:18px;letter-spacing:0;text-transform:none;text-align:left;margin-bottom:14px" placeholder="Otomatis dari akun web utama" autocomplete="name" readonly><p class="muted" style="font-size:13px;margin-top:-6px">Nama otomatis dari akun login web utama dan tampil di laporan skor.</p><input id="code" class="code" placeholder="AKIRA-XXXX-XXXX" maxlength="16" autocomplete="off">
+<p id="msg" class="err"></p>
+<button class="btn" style="width:100%" onclick="unlock()">Buka Gerbang &amp; Mulai →</button>
+<p class="muted" style="font-size:13px">Kode dicek ke web utama: <b>sekali pakai</b>, terikat akun + paket Tabemono, berlaku 7 hari bila belum dipakai.</p>
+<p class="muted">Belum punya kode? <a href="https://akirabenkyou.my.id/cbt?grup=jft-basic" style="color:#dc2626;font-weight:900">Beli 15 koin / VIP di web utama →</a></p>
+</div><img src="assets/img/tabemono-card.jpg" style="border-radius:20px" alt="Ilustrasi CBT JFT-Basic Tema Tabemono"></div></section>
+
+<section id="exam" class="hidden">
+<div class="card"><div class="row"><div><span class="pill" id="sec"></span><h2 id="qnum" style="margin:6px 0"></h2></div><div class="timer" id="timer">60:00</div></div>
+<div class="bar"><i id="prog"></i></div><div class="navgrid" id="nav"></div></div>
+<div class="card" id="qcard"></div>
+<div class="row" style="margin-top:16px"><button class="btn ghost" onclick="move(-1)">← Sebelumnya</button>
+<button class="btn ghost" onclick="confirmSubmit()">Selesai &amp; Lihat Skor</button>
+<button class="btn" onclick="move(1)">Berikutnya →</button></div></section>
+
+<section id="result" class="hidden"></section>
+</div>
+<dialog id="dlg"><h2>Kumpulkan jawaban?</h2><p id="dlgText"></p><div class="row"><button class="btn ghost" onclick="dlg.close()">Kembali</button><button class="btn" onclick="dlg.close();submit()">Ya, Kumpulkan</button></div></dialog>
+<script>
+const QS=[{"section": "Sesi 1 · Kosakata Gambar", "text": "この料理は何ですか。", "options": ["ラーメンです。", "寿司です。", "うどんです。", "そばです。"], "answer": 1, "explanation": "Nasi kecil dengan ikan mentah di atasnya adalah 寿司（すし）. ラーメン mi kuah, うどん mi tebal, そば mi soba cokelat.", "image": "assets/img/tabemono-gambar-01.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "この麺料理は何ですか。", "options": ["ラーメンです。", "カレーです。", "パスタです。", "スープです。"], "answer": 0, "explanation": "Mi dalam kuah panas dengan telur dan daun bawang adalah ラーメン. カレー kari, パスタ pasta, スープ sup.", "image": "assets/img/tabemono-gambar-02.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "お皿の上の料理は何ですか。", "options": ["サラダです。", "サンドイッチです。", "カレーライスです。", "ピザです。"], "answer": 2, "explanation": "Nasi dengan saus kari cokelat di sampingnya adalah カレーライス. サラダ salad, サンドイッチ roti lapis, ピザ pizza.", "image": "assets/img/tabemono-gambar-03.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "このパンの料理は何ですか。", "options": ["パンです。", "ケーキです。", "おにぎりです。", "サンドイッチです。"], "answer": 3, "explanation": "Roti lapis berisi sayur dan telur adalah サンドイッチ. パン roti biasa, ケーキ kue, おにぎり nasi kepal.", "image": "assets/img/tabemono-gambar-04.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "野菜の料理は何ですか。", "options": ["サラダです。", "味噌汁です。", "焼き魚です。", "天ぷらです。"], "answer": 0, "explanation": "Sayuran segar dalam mangkuk adalah サラダ. 味噌汁 sup miso, 焼き魚 ikan bakar, 天ぷら gorengan tepung.", "image": "assets/img/tabemono-gambar-05.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "この汁物は何ですか。", "options": ["ジュースです。", "味噌汁です。", "お茶です。", "コーヒーです。"], "answer": 1, "explanation": "Sup panas dari pasta kedelai dengan tahu dan rumput laut adalah 味噌汁（みそしる）. ジュース jus, お茶 teh, コーヒー kopi.", "image": "assets/img/tabemono-gambar-06.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "甘い食べ物は何ですか。", "options": ["アイスクリームです。", "プリンです。", "ケーキです。", "クッキーです。"], "answer": 2, "explanation": "Kue manis dengan krim dan stroberi di atasnya adalah ケーキ. アイスクリーム es krim, プリン puding, クッキー kue kering.", "image": "assets/img/tabemono-gambar-07.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "冷たい食べ物は何ですか。", "options": ["ケーキです。", "ヨーグルトです。", "チーズです。", "アイスクリームです。"], "answer": 3, "explanation": "Makanan beku manis dalam cone adalah アイスクリーム. ケーキ kue, ヨーグルト yoghurt, チーズ keju.", "image": "assets/img/tabemono-gambar-08.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "緑の飲み物は何ですか。", "options": ["お茶です。", "牛乳です。", "ジュースです。", "水です。"], "answer": 0, "explanation": "Minuman hijau panas dalam cangkir Jepang adalah お茶（おちゃ）. 牛乳 susu, ジュース jus, 水 air putih.", "image": "assets/img/tabemono-gambar-09.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "黒い飲み物は何ですか。", "options": ["紅茶です。", "コーヒーです。", "お茶です。", "ジュースです。"], "answer": 1, "explanation": "Minuman hitam panas dalam cangkir dengan uap adalah コーヒー. 紅茶 teh hitam, お茶 teh hijau, ジュース jus.", "image": "assets/img/tabemono-gambar-10.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "朝ご飯の食べ物は何ですか。", "options": ["ご飯です。", "麺です。", "パンです。", "餅です。"], "answer": 2, "explanation": "Roti tawar panggang untuk sarapan adalah パン. ご飯 nasi, 麺 mi, 餅 kue beras mochi.", "image": "assets/img/tabemono-gambar-11.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "卵の料理は何ですか。", "options": ["ゆで卵です。", "オムレツです。", "卵焼きです。", "目玉焼きです。"], "answer": 3, "explanation": "Telur goreng dengan kuning bulat utuh di tengah adalah 目玉焼き（めだまやき）. ゆで卵 telur rebus, オムレツ omelet, 卵焼き telur gulung.", "image": "assets/img/tabemono-gambar-12.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "魚の料理は何ですか。", "options": ["焼き魚です。", "刺身です。", "天ぷらです。", "唐揚げです。"], "answer": 0, "explanation": "Ikan yang dipanggang sampai kulitnya kecokelatan adalah 焼き魚（やきざかな）. 刺身 ikan mentah, 天ぷら gorengan tepung, 唐揚げ ayam goreng.", "image": "assets/img/tabemono-gambar-13.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "揚げた料理は何ですか。", "options": ["唐揚げです。", "天ぷらです。", "焼き魚です。", "餃子です。"], "answer": 1, "explanation": "Udang dan sayur goreng berbalut tepung renyah adalah 天ぷら（てんぷら）. 唐揚げ ayam goreng, 焼き魚 ikan bakar, 餃子 pangsit panggang.", "image": "assets/img/tabemono-gambar-14.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "ご飯の食べ物は何ですか。", "options": ["寿司です。", "お弁当です。", "おにぎりです。", "サンドイッチです。"], "answer": 2, "explanation": "Nasi kepal segitiga dibungkus rumput laut adalah おにぎり. 寿司 sushi, お弁当 bekal kotak, サンドイッチ roti lapis.", "image": "assets/img/tabemono-gambar-15.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "白い麺の料理は何ですか。", "options": ["そばです。", "ラーメンです。", "パスタです。", "うどんです。"], "answer": 3, "explanation": "Mi putih tebal dalam kuah bening adalah うどん. そば mi soba, ラーメン mi kuah, パスタ pasta.", "image": "assets/img/tabemono-gambar-16.jpg", "passage": null, "audio": null}, {"section": "Sesi 1 · Kosakata Gambar", "text": "丸い食べ物は何ですか。", "options": ["ピザです。", "ハンバーガーです。", "サンドイッチです。", "ケーキです。"], "answer": 0, "explanation": "Roti pipih bundar dengan keju leleh dan tomat adalah ピザ. ハンバーガー burger, サンドイッチ roti lapis, ケーキ kue.", "image": "assets/img/tabemono-gambar-17.jpg", "passage": null, "audio": null}, {"section": "Sesi 2 · Dokkai Poster", "text": "ランチは何曜日から何曜日までですか。", "options": ["月曜日から金曜日までです。", "月曜日から土曜日までです。", "火曜日から金曜日までです。", "毎日あります。"], "answer": 0, "explanation": "Poster menulis hari Senin sampai Jumat untuk menu makan siang. Sabtu dan Minggu restoran libur, jadi bukan setiap hari dan bukan sampai Sabtu.", "image": null, "passage": "レストラン「さくら」ランチのお知らせ\n月曜日から金曜日まで\n午前11時から午後2時まで\n日替わり定食　800円\n（ご飯と味噌汁が付きます）\nドリンクは無料です\n土曜日と日曜日は休みです\n予約の電話：03-1234-5678", "audio": null}, {"section": "Sesi 2 · Dokkai Poster", "text": "日替わり定食はいくらですか。", "options": ["700円です。", "800円です。", "900円です。", "1,000円です。"], "answer": 1, "explanation": "Harga set menu harian tertulis jelas di poster pada baris nama menu. Angka lain adalah pengecoh yang tidak tertulis di poster mana pun.", "image": null, "passage": "レストラン「さくら」ランチのお知らせ\n月曜日から金曜日まで\n午前11時から午後2時まで\n日替わり定食　800円\n（ご飯と味噌汁が付きます）\nドリンクは無料です\n土曜日と日曜日は休みです\n予約の電話：03-1234-5678", "audio": null}, {"section": "Sesi 2 · Dokkai Poster", "text": "定食には何が付きますか。", "options": ["サラダとスープです。", "パンとコーヒーです。", "ご飯と味噌汁です。", "ケーキとお茶です。"], "answer": 2, "explanation": "Dalam tanda kurung poster tertulis nasi dan sup miso termasuk dalam set menu. Salad, roti, kue, dan kopi tidak disebut sebagai isi set.", "image": null, "passage": "レストラン「さくら」ランチのお知らせ\n月曜日から金曜日まで\n午前11時から午後2時まで\n日替わり定食　800円\n（ご飯と味噌汁が付きます）\nドリンクは無料です\n土曜日と日曜日は休みです\n予約の電話：03-1234-5678", "audio": null}, {"section": "Sesi 2 · Dokkai Poster", "text": "土曜日はどうですか。", "options": ["午前だけ開きます。", "ランチだけあります。", "予約だけできます。", "休みです。"], "answer": 3, "explanation": "Baris terakhir sebelum nomor telepon menyatakan Sabtu dan Minggu libur. Jadi hari Sabtu restoran tidak buka sama sekali, bukan hanya pagi.", "image": null, "passage": "レストラン「さくら」ランチのお知らせ\n月曜日から金曜日まで\n午前11時から午後2時まで\n日替わり定食　800円\n（ご飯と味噌汁が付きます）\nドリンクは無料です\n土曜日と日曜日は休みです\n予約の電話：03-1234-5678", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "マリアさんはいつ買い物をしますか。", "options": ["日曜日の夜です。", "土曜日の朝です。", "金曜日の夜です。", "月曜日の朝です。"], "answer": 1, "explanation": "Teks menyebut setiap minggu pada Sabtu pagi ia belanja di supermarket. Minggu malam adalah waktu makan bersama teman, bukan belanja.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "スーパーで何を買いますか。", "options": ["肉とパンを買います。", "果物と牛乳を買います。", "野菜と魚を買います。", "卵とチーズを買います。"], "answer": 2, "explanation": "Barang yang dibeli di supermarket adalah sayuran dan ikan. Daging, roti, buah, susu, telur, dan keju tidak disebut dalam teks.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "日曜日の夜、友達と何をしますか。", "options": ["映画を見ます。", "日本語を勉強します。", "買い物に行きます。", "晩ご飯を食べます。"], "answer": 3, "explanation": "Minggu malam ia mengundang teman ke rumah dan makan malam bersama. Menonton film, belajar, dan belanja tidak dilakukan pada waktu itu.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "マリアさんが苦手な食べ物は何ですか。", "options": ["辛い食べ物です。", "甘い食べ物です。", "魚の料理です。", "野菜の料理です。"], "answer": 0, "explanation": "Ia tidak kuat makanan pedas sehingga tidak memakai cabai. Ikan dan sayur justru dibeli dan dimasak, jadi bukan yang tidak disukai.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "マリアさんの得意な料理は何ですか。", "options": ["天ぷらです。", "野菜スープです。", "カレーライスです。", "寿司です。"], "answer": 1, "explanation": "Masakan andalannya adalah sup sayuran. Tempura baru pertama kali dibuat minggu lalu, jadi itu bukan masakan andalannya selama ini.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 2 · Dokkai Paragraf", "text": "来月、マリアさんは何をしますか。", "options": ["旅行をします。", "引っ越しをします。", "料理教室に通います。", "レストランを開きます。"], "answer": 2, "explanation": "Rencana bulan depan adalah mengikuti kelas memasak. Bepergian, pindah rumah, dan membuka restoran tidak disebut sebagai rencananya.", "image": null, "passage": "マリアさんは料理が好きです。毎週土曜日の朝、スーパーで野菜と魚を買います。日曜日の夜、友達を家に呼んで、一緒に晩ご飯を食べます。マリアさんは辛い食べ物が苦手なので、唐辛子は使いません。得意な料理は野菜スープです。先週、初めて天ぷらを作りました。友達は「おいしい」と言いました。来月、料理教室に通う予定です。", "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：いらっしゃいませ。何名様ですか。\nB：＿＿＿です。", "options": ["二人", "二つ", "二枚", "二本"], "answer": 0, "explanation": "Untuk menghitung orang dipakai kata bantu futari untuk dua orang. Kata bantu lain untuk benda umum, benda pipih, dan benda panjang.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：ご注文はお決まりですか。\nB：すみません、まだ＿＿＿。", "options": ["食べています", "決まっていません", "帰ります", "払います"], "answer": 1, "explanation": "Pelanggan minta maaf karena belum menentukan pesanan, jadi bentuk negatif dari memutuskan yang tepat. Makan, pulang, dan membayar belum terjadi.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：おすすめは何ですか。\nB：今日は焼き魚定食が＿＿＿です。", "options": ["辛い", "甘い", "人気", "便利"], "answer": 2, "explanation": "Set ikan bakar hari ini digambarkan sebagai menu yang disukai banyak pelanggan, yaitu ninki. Pedas, manis, dan praktis tidak menjawab rekomendasi.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：すみません、お水を＿＿＿。\nB：はい、すぐお持ちします。", "options": ["飲みます", "買います", "見ます", "ください"], "answer": 3, "explanation": "Meminta air memakai pola benda + kudasai yang berarti tolong berikan. Minum, membeli, dan melihat tidak cocok dengan jawaban staf.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：すみません、お会計を＿＿＿。\nB：はい、レジでお願いします。", "options": ["お願いします", "いただきます", "ごちそうさまでした", "いらっしゃいませ"], "answer": 0, "explanation": "Meminta tagihan di restoran memakai ungkapan onegaishimasu. Ungkapan lain untuk sebelum makan, sesudah makan, dan sambutan toko.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：このケーキ、持ち帰りできますか。\nB：はい、箱に＿＿＿。", "options": ["飲みます", "入れます", "座ります", "洗います"], "answer": 1, "explanation": "Kue bawa pulang dimasukkan ke dalam kotak, kata kerjanya iremasu. Minum, duduk, dan mencuci tidak berhubungan dengan kotak kue.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：明日の夜7時に席を予約したいです。\nB：かしこまりました。お名前を＿＿＿。", "options": ["食べてください", "払ってください", "教えてください", "帰ってください"], "answer": 2, "explanation": "Untuk reservasi, staf meminta nama pelanggan dengan sopan. Makan, membayar, dan pulang tidak masuk akal diminta saat reservasi.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 3 · Kaiwa", "text": "A：ごちそうさまでした。とてもおいしかったです。\nB：ありがとうございます。また＿＿＿。", "options": ["座ってください", "注文してください", "払ってください", "来てください"], "answer": 3, "explanation": "Staf berterima kasih dan mengundang pelanggan datang lagi lain kali. Duduk, memesan, dan membayar lagi tidak cocok sebagai salam perpisahan.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 4 · Choukai Situasi 1 · Restoran", "text": "女の人が注文した料理がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 2, "explanation": "Perempuan memilih set ikan bakar rekomendasi hari itu, lengkap dengan nasi dan sup miso. Sushi dan kari tidak dipesan siapa pun dalam percakapan.", "image": "assets/img/tabemono-panel-1.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-1.mp3"}, {"section": "Sesi 4 · Choukai Situasi 1 · Restoran", "text": "友達が注文した料理がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 1, "explanation": "Temannya menyukai mi kuah, jadi dipesankan satu porsi mi kuah yang tidak pedas. Gambar lain adalah sushi, set ikan, dan kari.", "image": "assets/img/tabemono-panel-1.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-1.mp3"}, {"section": "Sesi 4 · Choukai Situasi 1 · Restoran", "text": "女の人の飲み物がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 0, "explanation": "Untuk minuman, perempuan memilih teh sedangkan temannya air putih. Teh terlihat menemani sushi pada salah satu gambar panel.", "image": "assets/img/tabemono-panel-1.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-1.mp3"}, {"section": "Sesi 4 · Choukai Situasi 2 · Kafe", "text": "女の人のセットがある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 0, "explanation": "Perempuan memesan set kue dengan kopi tanpa gula. Es krim, roti lapis, dan puding adalah pilihan gambar lain yang bukan setnya.", "image": "assets/img/tabemono-panel-2.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-2.mp3"}, {"section": "Sesi 4 · Choukai Situasi 2 · Kafe", "text": "友達の注文がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 2, "explanation": "Temannya memesan roti lapis telur dan teh hitam. Kue-kopi adalah pesanan perempuan, sedangkan es krim dan puding tidak dipesan.", "image": "assets/img/tabemono-panel-2.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-2.mp3"}, {"section": "Sesi 4 · Choukai Situasi 2 · Kafe", "text": "女の人が注文しなかったデザートがある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 3, "explanation": "Staf menawarkan puding yang populer, tetapi perempuan menegaskan hari ini memilih kue, bukan puding. Jadi puding adalah yang tidak dipesan.", "image": "assets/img/tabemono-panel-2.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-2.mp3"}, {"section": "Sesi 4 · Choukai Situasi 3 · Supermarket", "text": "二人が今日買わない物がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 2, "explanation": "Daging sudah dimakan kemarin, jadi hari ini mereka sepakat tidak membelinya. Sayur, ikan, dan apel justru masuk daftar belanja.", "image": "assets/img/tabemono-panel-3.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-3.mp3"}, {"section": "Sesi 4 · Choukai Situasi 3 · Supermarket", "text": "デザートに食べる物がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 3, "explanation": "Apel yang murah akan dibeli untuk dimakan sebagai pencuci mulut. Sayur dan ikan untuk makan malam, daging tidak dibeli hari ini.", "image": "assets/img/tabemono-panel-3.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-3.mp3"}, {"section": "Sesi 4 · Choukai Situasi 4 · Piknik", "text": "男の人が食べたい物がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 0, "explanation": "Laki-laki ingin nasi kepal, terutama yang isi salmon kesukaannya. Roti lapis dibuat perempuan, sushi dan roti tidak dipilih.", "image": "assets/img/tabemono-panel-4.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-4.mp3"}, {"section": "Sesi 4 · Choukai Situasi 4 · Piknik", "text": "二人が持って行かない飲み物がある絵はどれですか。", "options": ["1番", "2番", "3番", "4番"], "answer": 3, "explanation": "Jus manis diusulkan laki-laki tetapi ditolak; mereka hanya membawa teh. Jus terlihat bersama roti pada salah satu gambar panel.", "image": "assets/img/tabemono-panel-4.jpg", "passage": null, "audio": "assets/audio/tabemono-choukai-4.mp3"}, {"section": "Sesi 5 · Fukushi", "text": "私は朝ご飯を＿＿＿食べます。", "options": ["ぜんぜん", "いつも", "あまり", "けっして"], "answer": 1, "explanation": "Kata keterangan itsumo berarti selalu dan cocok dengan kalimat positif makan sarapan. Tiga pilihan lain dipakai bersama bentuk negatif.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 5 · Fukushi", "text": "この店の料理は＿＿＿辛くありません。", "options": ["とても", "あまり", "ぜひ", "ずいぶん"], "answer": 1, "explanation": "Pola amari bersama bentuk negatif berarti tidak begitu pedas. Pilihan lain untuk kalimat positif atau ajakan, tidak cocok di sini.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 5 · Fukushi", "text": "彼は野菜を＿＿＿食べません。", "options": ["よく", "ぜんぜん", "いつも", "少し"], "answer": 1, "explanation": "Pola zenzen bersama bentuk negatif berarti sama sekali tidak makan sayur. Sering, selalu, dan sedikit bertentangan dengan bentuk negatif kuat ini.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 5 · Fukushi", "text": "晩ご飯は＿＿＿できます。少し待ってください。", "options": ["ぜんぜん", "あまり", "けっして", "もうすぐ"], "answer": 3, "explanation": "Mousugu berarti sebentar lagi, cocok dengan permintaan menunggu sebentar. Tiga pilihan lain memerlukan bentuk negatif sesudahnya.", "image": null, "passage": null, "audio": null}, {"section": "Sesi 5 · Fukushi", "text": "彼女は料理が＿＿＿上手です。", "options": ["あまり", "ぜんぜん", "とても", "けっして"], "answer": 2, "explanation": "Totemo berarti sangat, untuk memuji kemampuan memasaknya yang sangat pandai. Pilihan lain dipakai dengan bentuk negatif, bukan pujian positif.", "image": null, "passage": null, "audio": null}];
+let cur=0, ans=Array(50).fill(null), secs=3600, tick=null;
+const $=id=>document.getElementById(id), dlg=$('dlg');
+$('code').addEventListener('input',e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');let p=[];if(v)p.push(v.slice(0,5));if(v.length>5)p.push(v.slice(5,9));if(v.length>9)p.push(v.slice(9,13));e.target.value=p.join('-')});
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+const GATE_API='https://akirabenkyou.my.id/api/cbt-gate/verify',GATE_PKG='tabemono';
+function clientToken(){let t=localStorage.getItem('tb_token');if(!t){t=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('tb_token',t)}return t}
+function saveState(){try{localStorage.setItem('tb_state',JSON.stringify({ans,cur,secs}))}catch(e){}}
+function restoreState(){try{const s=JSON.parse(localStorage.getItem('tb_state')||'null');if(s&&Array.isArray(s.ans)&&s.ans.length===50){ans=s.ans;cur=Math.min(49,Math.max(0,s.cur|0));secs=Math.max(1,Math.min(3600,s.secs|0||3600))}}catch(e){}}
+function openExam(){$('gate').classList.add('hidden');$('exam').classList.remove('hidden');restoreState();render();startTimer();scrollTo(0,0)}
+async function gateCall(payload){
+ const r=await fetch(GATE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ let d=null;try{d=await r.json()}catch(e){}
+ return {status:r.status,data:d};}
+async function unlock(resume){
+ const v=$('code').value.trim().toUpperCase();
+ if(!resume&&v.length<13){$('msg').textContent='❌ Masukkan kode lengkap dari web utama (AKIRA-XXXX-XXXX).';return}
+ $('msg').innerHTML='<span class="ok">⏳ Mengecek kode ke web utama…</span>';
+ try{
+  if(!resume&&localStorage.getItem('tb_code')!==v){localStorage.removeItem('tb_token');localStorage.setItem('tb_code',v)}
+  const {data}=await gateCall({code:resume?'':v,package:GATE_PKG,session_token:clientToken()});
+  if(data&&data.ok){
+   if(data.name)$('pname').value=data.name;
+   localStorage.setItem('tb_session','1');localStorage.setItem('tb_name',$('pname').value);
+   if(!data.resumed)localStorage.removeItem('tb_state');
+   localStorage.removeItem('tb_done');
+   $('msg').innerHTML='<span class="ok">✅ Kode diterima! Gerbang terbuka…</span>';
+   setTimeout(openExam,650);return;}
+  if(resume){localStorage.removeItem('tb_session');localStorage.removeItem('tb_state');$('msg').textContent='';return}
+  $('msg').textContent='❌ '+((data&&data.message)||'Kode ditolak web utama.');
+  $('code').classList.remove('shake');void $('code').offsetWidth;$('code').classList.add('shake');
+ }catch(e){
+  $('msg').textContent=resume?'':'❌ Gagal menghubungi web utama. Cek koneksi lalu coba lagi — kode belum terpakai bila belum terhubung.';
+  if(resume)$('msg').textContent='';}}
+function startTimer(){if(tick)return;tick=setInterval(()=>{secs--;saveState();let m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');$('timer').textContent=m+':'+s;if(secs<=300)$('timer').style.background='#dc2626';if(secs<=0)submit()},1000)}
+function esc(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){saveState();const q=QS[cur];$('sec').textContent=q.section;$('qnum').textContent='Soal '+(cur+1)+' dari 50';
+ $('prog').style.width=((cur+1)/50*100)+'%';
+ $('nav').innerHTML=QS.map((_,i)=>`<button class="${ans[i]!==null?'done':''} ${i===cur?'cur':''}" onclick="cur=${i};render()">${i+1}</button>`).join('');
+ let h='';if(q.image)h+=`<img class="qimg" src="${q.image}">`;if(q.passage)h+=`<div class="passage">${esc(q.passage)}</div>`;
+ if(q.audio){const WH=[35,55,80,45,65,95,60,40,75,100,55,85,50,70,90,45,60,80,100,65,40,75,55,95,70,50,85,60,45,90,65,40,70,55,80,50];
+  h+=`<p>🎧 Dengarkan audio, lalu jawab:</p><div class="aplayer" id="aplayer"><button class="abtn" id="aBtn" onclick="toggleAudio('${q.audio}')" aria-label="Putar atau jeda audio"><span id="aIcon">▶</span></button><div class="awave" id="aWave">${WH.map((hgt,i)=>`<i style="--h:${hgt}%;--d:${(i%9)*0.07}s"></i>`).join('')}</div><div class="ameta"><div class="astatus" id="aStatus">Siap diputar</div><div class="atime" id="aTime">0:00 / 0:00</div></div></div>`}
+ h+=`<h2 style="line-height:1.6">${esc(q.text)}</h2>`;
+ h+=q.options.map((o,i)=>`<button class="opt ${ans[cur]===i?'sel':''}" onclick="ans[${cur}]=${i};render()">${q.audio?'':('ABCD'[i]+'. ')}${esc(o)}</button>`).join('');
+ $('qcard').innerHTML=h;
+ if(q.audio){ensureAudio(q.audio);paintAudio()}else if(AU&&!AU.paused)AU.pause()}
+
+let AU=null,AU_SRC='',AU_MAX=0,AU_DONE=false,AU_NOTE='';
+function fmtT(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+function ensureAudio(src){if(AU&&AU_SRC===src)return AU;if(AU)AU.pause();
+ const a=new Audio(src);AU=a;AU_SRC=src;AU_MAX=0;AU_DONE=false;AU_NOTE='';a.preload='auto';
+ a.addEventListener('timeupdate',()=>{AU_MAX=Math.max(AU_MAX,a.currentTime||0)});
+ a.addEventListener('ended',()=>{
+  // Guard 'ended' palsu WebView: selesai hanya bila benar-benar terputar sampai akhir.
+  if(a.duration>5&&AU_MAX>=a.duration-2){AU_DONE=true;AU_NOTE=''}
+  else{AU_DONE=false;AU_MAX=0;AU_NOTE='Terputus · ketuk putar ulang';a.load()}});
+ a.addEventListener('error',()=>{AU_NOTE='Audio gagal dimuat · ketuk lagi'});
+ ['timeupdate','loadedmetadata','durationchange','play','pause','ended','error'].forEach(ev=>a.addEventListener(ev,()=>{if(AU===a)paintAudio()}));return a}
+function toggleAudio(src){const a=ensureAudio(src);
+ if(!a.paused&&!a.ended){a.pause();return paintAudio()}
+ if(a.error)a.load();
+ if(AU_DONE){AU_DONE=false;AU_MAX=0;a.currentTime=0}
+ AU_NOTE='';const p=a.play();if(p&&p.catch)p.catch(()=>{if(AU===a){AU_NOTE='Belum terputar · ketuk lagi';paintAudio()}});paintAudio()}
+function paintAudio(){const p=$('aplayer');if(!p||!AU)return;
+ const d=AU.duration||0,c=AU.currentTime||0,frac=d?Math.min(1,c/d):0,playing=!AU.paused&&!AU.ended;
+ p.classList.toggle('playing',playing);p.style.setProperty('--p',(frac*100)+'%');
+ $('aIcon').textContent=playing?'❚❚':'▶';
+ $('aStatus').textContent=AU_NOTE||(AU_DONE?'Selesai · putar lagi?':playing?'Sedang diputar…':c>0?'Jeda · ketuk lanjut':'Siap diputar');
+ $('aTime').textContent=fmtT(c)+' / '+fmtT(d);
+ [...$('aWave').children].forEach((b,i)=>b.classList.toggle('on',frac>0&&i/36<=frac))}
+function move(d){cur=Math.min(49,Math.max(0,cur+d));render();scrollTo(0,0)}
+function confirmSubmit(){const left=ans.filter(a=>a===null).length;$('dlgText').textContent=left?`Masih ada ${left} soal belum dijawab. Tetap kumpulkan?`:'Semua 50 soal sudah dijawab.';dlg.showModal()}
+function scrub(q){let t=q.explanation||'';const correct=q.options[q.answer];
+ t=t.replace(/^Benar:\s*/,'');t=t.split(correct).join('pilihan yang tepat');
+ t=t.replace(/Salah:/g,'Kenapa pilihan lain kurang tepat:');return t}
+function submit(){clearInterval(tick);if(AU)AU.pause();localStorage.setItem('tb_done','1');['tb_state','tb_session','tb_token','tb_code'].forEach(k=>localStorage.removeItem(k));$('exam').classList.add('hidden');
+ const JFT=[
+  {key:'script',en:'Script and Vocabulary',jp:'文字と語彙',id:'Huruf & Kosakata',match:q=>q.section.startsWith('Sesi 1')||q.section.startsWith('Sesi 5')},
+  {key:'conv',en:'Conversation and Expression',jp:'会話と表現',id:'Percakapan & Ungkapan',match:q=>q.section.startsWith('Sesi 3')},
+  {key:'listen',en:'Listening Comprehension',jp:'聴解',id:'Mendengarkan',match:q=>q.section.startsWith('Sesi 4')},
+  {key:'read',en:'Reading Comprehension',jp:'読解',id:'Membaca',match:q=>q.section.startsWith('Sesi 2')}];
+ let right=0;JFT.forEach(sec=>{sec.right=0;sec.total=0});
+ QS.forEach((q,i)=>{const sec=JFT.find(x=>x.match(q));sec.total++;if(ans[i]===q.answer){right++;sec.right++}});
+ const score=right*5,pass=score>=200;
+ const level=score>=200?'A2.2 (A2)':score>=175?'A2.1':score>=145?'A1':'＊';
+ const levelNote=score>=200?'Mencapai level A2 — batas SSW terpenuhi 🎉':score>=175?'Sedikit lagi menuju A2.2 (200) — tetap semangat!':score>=145?'Sudah di level A1 — lanjutkan menuju A2!':'Belum ada level — bangun dasar kana & kosakata dulu ya.';
+ const pos=Math.max(0,Math.min(100,(score-10)/240*100));
+ let h=`<div class="card report">
+  <div class="reporthead"><div><span class="pill">LAPORAN SKOR LATIHAN</span><h2 style="margin:8px 0 2px">Hasil CBT JFT-Basic · Tema Tabemono 食べ物</h2><p class="muted" style="margin:0">AkiraBenkyou · latihan mandiri, bukan sertifikat resmi</p><p style="margin:10px 0 0">Nama Peserta: <b>${esc(($('pname').value||'').trim()||'Peserta AkiraBenkyou')}</b></p></div>
+  <span class="pill" style="align-self:flex-start">${pass?'🎉 LULUS':'💪 BELUM LULUS'}</span></div>
+  <div class="reportgrid">
+   <div class="bigbox"><small>TOTAL SCORE / SKOR TOTAL</small><div class="score">${score}<span style="font-size:26px">/250</span></div><p class="muted">Benar ${right} dari 50 soal · batas lulus 200</p></div>
+   <div class="bigbox"><small>LEVEL / レベル</small><div class="level">${level}</div><p>${levelNote}</p></div>
+  </div>
+  <b>Skala skor 10–250</b>
+  <div class="scale"><i style="left:${pos}%"></i></div>
+  <div class="scalelabels"><span style="left:0;transform:none">10</span><span style="left:56.25%">145<br>A1</span><span style="left:68.75%">175<br>A2.1</span><span style="left:79.17%">200<br>A2.2 (A2)</span><span style="right:0;transform:none">250</span></div>
+ </div>`;
+ h+='<div class="card"><h2 style="margin-top:0">Hasil per Seksi</h2><p class="muted">Persentase jawaban benar tiap seksi, seperti laporan JFT-Basic asli. Level ditentukan skor total.</p>'
+  +JFT.map(sec=>{const pct=sec.total?Math.round(sec.right/sec.total*100):0;
+    return `<div class="jftsec"><div class="row"><span><b>${sec.en}</b> <span class="muted">${sec.jp} · ${sec.id}</span></span><span class="pct">${pct}%</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><small class="muted">Benar ${sec.right} dari ${sec.total} soal</small></div>`}).join('')
+  +(()=>{const weak=[...JFT].sort((a,b)=>a.right/a.total-b.right/b.total)[0];
+    return `<p style="background:#fff7ed;border-left:5px solid #f59e0b;padding:12px;border-radius:10px;color:#1f2937">🎯 Fokus latihan berikutnya: <b>${weak.en}</b> (${weak.id}) — seksi terendahmu saat ini.</p>`})()
+  +'</div>';
+ const wrong=QS.map((q,i)=>[q,i]).filter(([q,i])=>ans[i]!==q.answer);
+ h+=`<div class="card"><h2>📝 Pembahasan Soal yang Salah (${wrong.length})</h2><p class="muted">Hanya soal salah yang dibahas. Tidak ada daftar kunci jawaban.</p></div>`;
+ if(!wrong.length)h+='<div class="card">🏆 Semua benar! Tidak ada pembahasan.</div>';
+ h+=wrong.map(([q,i])=>`<div class="card wrong"><span class="pill">${esc(q.section)}</span><h3>Soal ${i+1}. ${esc(q.text)}</h3>
+ ${q.image?`<img class="qimg" src="${q.image}">`:''}${q.passage?`<div class="passage">${esc(q.passage)}</div>`:''}
+ <p>❌ Jawaban kamu: <b>${ans[i]===null?'(kosong)':esc(q.options[ans[i]])}</b></p><p style="line-height:1.7">${esc(scrub(q))}</p></div>`).join('');
+ h+='<div class="card" style="text-align:center"><button class="btn" onclick="location.reload()">🔐 Masukkan Kode Baru untuk Coba Lagi</button></div>';
+ $('result').innerHTML=h;$('result').classList.remove('hidden');scrollTo(0,0)}
+const _p=new URLSearchParams(location.search);
+const _nm=_p.get('name')||_p.get('nama')||_p.get('user');
+if(_nm){$('pname').value=_nm;$('pname').readOnly=true}
+const _cd=_p.get('code')||_p.get('kode');
+if(_cd){$('code').value=_cd.toUpperCase()}
+if(_cd||_nm){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(!_cd&&localStorage.getItem('tb_session')==='1'&&localStorage.getItem('tb_done')!=='1'){
+ if(localStorage.getItem('tb_name'))$('pname').value=localStorage.getItem('tb_name');
+ unlock(true);}
+</script></body></html>
